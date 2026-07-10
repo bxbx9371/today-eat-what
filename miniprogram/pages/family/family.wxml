@@ -1,0 +1,57 @@
+<!-- 家庭营养套餐 — 一桌子的热闹 -->
+<view class="page {{pageReady ? 'page--in' : ''}}">
+
+  <view class="header">
+    <text class="header-title">全家的今晚</text>
+    <text class="header-sub">一张桌子，几双筷子，就是家的样子</text>
+  </view>
+
+  <!-- 主推荐 -->
+  <view class="section-label">今日主菜推荐</view>
+  <view class="dish-card" hover-class="card-press" bindtap="onTapDish" data-type="main">
+    <view class="dish-visual">
+      <view class="dish-visual-bg" style="background: {{mainDish.illustrationBg}};"></view>
+      <view class="dish-orb dish-orb--a"></view>
+      <text class="dish-emoji">{{mainDish.emoji}}</text>
+      <view class="dish-visual-fade"></view>
+    </view>
+    <view class="dish-body">
+      <text class="dish-name">{{mainDish.name}}</text>
+      <text class="dish-quote">{{mainDish.quote}}</text>
+      <view class="dish-meta">
+        <text>{{mainDish.time}} · {{mainDish.taste}} · {{mainDish.serving}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搭配建议 -->
+  <view class="section-label">荤素搭配建议</view>
+  <view class="pair-row">
+    <view class="pair-card" hover-class="card-press" bindtap="onTapDish" data-type="veggie">
+      <text class="pair-emoji">{{veggieDish.emoji}}</text>
+      <text class="pair-name">{{veggieDish.name}}</text>
+      <text class="pair-tag">{{veggieDish.tag}}</text>
+      <text class="pair-meta">{{veggieDish.time}} · {{veggieDish.taste}} · {{veggieDish.serving}}</text>
+    </view>
+    <view class="pair-plus">+</view>
+    <view class="pair-card" hover-class="card-press" bindtap="onTapDish" data-type="soup">
+      <text class="pair-emoji">{{soupDish.emoji}}</text>
+      <text class="pair-name">{{soupDish.name}}</text>
+      <text class="pair-tag">{{soupDish.tag}}</text>
+      <text class="pair-meta">{{soupDish.time}} · {{soupDish.taste}} · {{soupDish.serving}}</text>
+    </view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="actions">
+    <view class="btn btn--ghost" hover-class="btn--press" bindtap="onRefreshAll">
+      <text>♻️ 换一套</text>
+    </view>
+    <view class="btn btn--solid" hover-class="btn--press" bindtap="onConfirm">
+      <view class="btn-shine"></view>
+      <text class="btn-solid-text">🍽 就这套了</text>
+    </view>
+  </view>
+
+  <view class="foot"></view>
+</view>

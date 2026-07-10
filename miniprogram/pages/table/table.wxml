@@ -1,0 +1,94 @@
+<!-- 餐桌 — 用户的饮食生活空间 -->
+<view class="page {{pageReady ? 'page--in' : ''}}">
+
+  <!-- 顶部情绪区 -->
+  <view class="atmo">
+    <view class="atmo-light atmo-light--a"></view>
+    <view class="atmo-light atmo-light--b"></view>
+    <text class="atmo-title">我的餐桌</text>
+    <text class="atmo-mood">{{todayMood}}</text>
+  </view>
+
+  <!-- 今日餐桌 -->
+  <view class="section-label">今日餐桌</view>
+  <view wx:if="{{todayDish}}" class="today-card" hover-class="card-press" bindtap="onTapDish" data-dish="{{todayDish}}">
+    <view class="today-visual" style="background: linear-gradient(158deg, #F5F0E8, #FAF5ED, #FFFCF7, #F7F2EA);">
+      <view class="today-orb"></view>
+      <text class="today-emoji">{{todayDish.emoji}}</text>
+    </view>
+    <view class="today-body">
+      <text class="today-name">{{todayDish.name}}</text>
+      <text class="today-meta">{{todayDish.time}} · {{todayDish.taste}} · {{todayDish.serving}}</text>
+    </view>
+    <view class="today-badge">今天</view>
+  </view>
+  <view wx:else class="today-empty">
+    <text class="today-empty-emoji">🍽</text>
+    <text class="today-empty-text">今天的餐桌还是空的</text>
+    <view class="btn-small" hover-class="btn--press" bindtap="onGoDecide">
+      <text class="btn-small-text">去吃点什么呢？</text>
+    </view>
+  </view>
+
+  <!-- 统计条 -->
+  <view class="stats-row" wx:if="{{totalCount > 0}}">
+    <view class="stats-item">
+      <text class="stats-num">{{totalCount}}</text>
+      <text class="stats-label">总记录</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-num">{{streakDays}}</text>
+      <text class="stats-label">连续天数</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-num">{{favCount}}</text>
+      <text class="stats-label">收藏</text>
+    </view>
+  </view>
+
+  <!-- 最近吃过 — 时间流 -->
+  <view class="section-label" wx:if="{{recentList.length > 0}}">最近吃过</view>
+  <view class="timeline" wx:if="{{recentList.length > 0}}">
+    <block wx:for="{{recentList}}" wx:key="timestamp">
+      <view class="tl-item" hover-class="card-press" bindtap="onTapDish" data-dish="{{item}}">
+        <!-- 日期标识 -->
+        <view class="tl-date-col">
+          <text class="tl-date">{{item.dateLabel}}</text>
+          <view class="tl-line"></view>
+        </view>
+        <!-- 菜品卡片 -->
+        <view class="tl-card">
+          <text class="tl-emoji">{{item.emoji}}</text>
+          <view class="tl-info">
+            <text class="tl-name">{{item.name}}</text>
+            <text class="tl-meta">{{item.time}} · {{item.taste}}</text>
+          </view>
+          <view class="tl-fav" wx:if="{{item.scene}}">
+            <text class="tl-scene">{{item.scene === 'couple' ? '两人食' : item.scene === 'family' ? '全家' : item.scene === 'wellness' ? '养生' : ''}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 收藏夹 -->
+  <view class="section-label" wx:if="{{favorites.length > 0}}">我的收藏</view>
+  <view class="fav-grid" wx:if="{{favorites.length > 0}}">
+    <view class="fav-card" wx:for="{{favorites}}" wx:key="id" hover-class="card-press" bindtap="onTapDish" data-dish="{{item}}">
+      <text class="fav-emoji">{{item.emoji}}</text>
+      <text class="fav-name">{{item.name}}</text>
+      <text class="fav-meta">{{item.taste}} · {{item.time}}</text>
+    </view>
+  </view>
+
+  <!-- 空状态完整页 -->
+  <view class="empty-full" wx:if="{{totalCount === 0 && favCount === 0}}">
+    <text class="empty-full-emoji">🕯</text>
+    <text class="empty-full-title">餐桌还是空的</text>
+    <text class="empty-full-sub">每一次选择，都是生活的小小仪式。\n记录下来的味道，会变成温暖的回忆。</text>
+  </view>
+
+  <view class="foot"></view>
+</view>

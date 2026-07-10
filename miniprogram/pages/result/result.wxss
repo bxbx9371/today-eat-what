@@ -1,0 +1,401 @@
+/* ============================================
+   结果页 — 沉浸式"今天吃这个"
+   气质: 生活方式产品 / Apple + MUJI + 小红书美食
+   温暖克制 / 像翻开亚麻封面的食谱日记
+   ============================================ */
+
+/* ============================================
+   页面过渡
+   ============================================ */
+.page {
+  opacity: 0;
+  transform: translateY(24rpx);
+  transition: opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  padding-bottom: 120rpx;
+}
+.page--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 换菜 — 快速收缩 + 淡出 */
+.page--swap {
+  opacity: 0.25;
+  transform: scale(0.97);
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+}
+
+/* ============================================
+   情绪头部
+   ============================================ */
+.emotion {
+  padding: 64rpx 48rpx 40rpx;
+  text-align: center;
+}
+
+.emotion-label {
+  display: block;
+  font-size: 25rpx;
+  color: var(--stone);
+  letter-spacing: 6rpx;
+  margin-bottom: 20rpx;
+}
+
+.emotion-name {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 3rpx;
+  margin-bottom: 16rpx;
+  line-height: 1.2;
+}
+
+.emotion-quote {
+  display: block;
+  font-size: 28rpx;
+  color: var(--stone);
+  line-height: 1.8;
+  letter-spacing: 1rpx;
+}
+
+/* ============================================
+   菜品视觉区
+   ============================================ */
+.visual {
+  position: relative;
+  margin: 0 44rpx;
+  height: 440rpx;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 2rpx 4rpx rgba(0,0,0,0.015),
+    0 6rpx 18rpx rgba(0,0,0,0.022),
+    0 16rpx 42rpx rgba(0,0,0,0.014);
+}
+
+.visual-bg {
+  position: absolute;
+  inset: 0;
+}
+
+/* 柔光球 */
+.visual-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.visual-orb--a {
+  width: 280rpx; height: 280rpx;
+  top: -70rpx; right: -50rpx;
+  background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 68%);
+}
+.visual-orb--b {
+  width: 160rpx; height: 160rpx;
+  bottom: 40rpx; left: 30rpx;
+  background: radial-gradient(circle, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0) 68%);
+}
+
+/* emoji 主视觉 */
+.visual-emoji-wrap {
+  position: relative;
+  z-index: 2;
+}
+.visual-emoji {
+  font-size: 184rpx;
+  filter: drop-shadow(0 16rpx 32rpx rgba(0,0,0,0.06));
+}
+
+/* 底部渐变融到卡片底色 */
+.visual-fade {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 72rpx;
+  background: linear-gradient(to bottom, transparent 0%, rgba(255,252,247,0.55) 45%, var(--paper) 100%);
+  pointer-events: none;
+}
+
+/* ---- 呼吸动画 ---- */
+.visual--breathe {
+  animation: visual-breathe 5.6s ease-in-out infinite;
+}
+@keyframes visual-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 2rpx 4rpx rgba(0,0,0,0.015),
+      0 6rpx 18rpx rgba(0,0,0,0.022),
+      0 16rpx 42rpx rgba(0,0,0,0.014);
+  }
+  50% {
+    transform: scale(1.006);
+    box-shadow:
+      0 2rpx 6rpx rgba(0,0,0,0.018),
+      0 8rpx 22rpx rgba(0,0,0,0.026),
+      0 20rpx 50rpx rgba(0,0,0,0.018);
+  }
+}
+
+/* ============================================
+   推荐理由
+   ============================================ */
+.reason-card {
+  margin: 36rpx 48rpx 24rpx;
+  padding: 28rpx 32rpx;
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  box-shadow: 0 1rpx 3rpx rgba(0,0,0,0.018);
+  display: flex;
+  align-items: flex-start;
+}
+
+.reason-icon {
+  font-size: 26rpx;
+  color: var(--apricot-d);
+  margin-right: 14rpx;
+  margin-top: 2rpx;
+  flex-shrink: 0;
+}
+
+.reason-text {
+  font-size: 26rpx;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  letter-spacing: 1rpx;
+}
+
+/* ============================================
+   标签行
+   ============================================ */
+.tag-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0 48rpx 28rpx;
+  gap: 14rpx;
+}
+
+.tag {
+  padding: 10rpx 24rpx;
+  font-size: 22rpx;
+  color: var(--stone);
+  background: var(--paper);
+  border: 1rpx solid var(--line);
+  border-radius: 40rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ============================================
+   食材
+   ============================================ */
+.ingredients {
+  margin: 0 48rpx 24rpx;
+  padding: 28rpx 32rpx;
+  background: var(--paper);
+  border-radius: var(--r-lg);
+}
+
+.ingredients-label {
+  display: block;
+  font-size: 22rpx;
+  color: var(--dust);
+  letter-spacing: 3rpx;
+  margin-bottom: 14rpx;
+}
+
+.ingredients-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ingredients-item {
+  font-size: 25rpx;
+  color: var(--ink-soft);
+  margin-right: 28rpx;
+  line-height: 2;
+}
+
+/* ============================================
+   收藏
+   ============================================ */
+.fav-row {
+  display: flex;
+  justify-content: center;
+  padding: 8rpx 0 4rpx;
+}
+.fav-btn {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 32rpx;
+  transition: transform 0.16s ease-out;
+}
+.fav-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+.fav-text {
+  font-size: 25rpx;
+  color: var(--stone);
+  letter-spacing: 1rpx;
+}
+.fav-btn--press {
+  transform: scale(0.92);
+}
+
+/* ============================================
+   做法
+   ============================================ */
+.recipe-section {
+  margin: 0 48rpx;
+  padding: 28rpx 32rpx;
+  background: var(--paper);
+  border-radius: var(--r-lg);
+}
+
+.recipe-text {
+  font-size: 25rpx;
+  color: var(--ink-soft);
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.recipe-toggle {
+  display: flex;
+  justify-content: center;
+  padding: 16rpx 0 0;
+}
+
+.recipe-toggle-text {
+  font-size: 25rpx;
+  color: var(--apricot-d);
+  letter-spacing: 2rpx;
+}
+
+/* ============================================
+   操作区
+   ============================================ */
+.actions {
+  margin: 40rpx 44rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 主按钮 — 就吃这个 */
+.act-solid {
+  position: relative;
+  width: 100%;
+  height: 112rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-lg);
+  background: linear-gradient(168deg, #F0DEC8 0%, #EAD5BA 18%, #DFC7A6 52%, #D8BC9A 100%);
+  box-shadow:
+    0 2rpx 6rpx rgba(180,150,120,0.14),
+    0 8rpx 24rpx rgba(180,150,120,0.10);
+  overflow: hidden;
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+}
+
+.act-solid-shine {
+  position: absolute;
+  top: 6rpx; left: 14rpx; right: 14rpx;
+  height: 48rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.28) 0%,
+    rgba(255,255,255,0.06) 50%,
+    transparent 100%);
+  pointer-events: none;
+}
+
+.act-solid-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 4rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.act-solid--press {
+  transform: scale(0.96);
+  box-shadow: 0 1rpx 3rpx rgba(180,150,120,0.08) !important;
+}
+
+/* 次按钮行 — 上一个 | 换一个 | 下一个 三等分 */
+.act-row {
+  display: flex;
+  width: 100%;
+  margin-top: 24rpx;
+  gap: 16rpx;
+}
+
+.act-third {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 8rpx;
+  min-height: 80rpx;
+  transition: opacity 0.15s ease-out;
+}
+
+/* 「换一个」中间按钮 — 微暖底色突出 */
+.act-third--swap {
+  background: rgba(234, 213, 186, 0.18);
+  border-radius: var(--r-md);
+}
+
+/* 不可用状态 */
+.act-third--dim {
+  opacity: 0.3;
+}
+
+.act-third-text {
+  font-size: 26rpx;
+  color: var(--stone);
+  letter-spacing: 2rpx;
+}
+
+.act-third-sub {
+  font-size: 21rpx;
+  color: var(--dust);
+  margin-top: 4rpx;
+}
+
+.act-third--press {
+  opacity: 0.5;
+}
+
+/* ============================================
+   心形动效（确认时）
+   ============================================ */
+.heart-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.heart-emoji {
+  font-size: 120rpx;
+  animation: heart-pop 0.6s ease-out forwards;
+}
+
+
+/* ============================================
+   底部
+   ============================================ */
+.foot {
+  height: 80rpx;
+}

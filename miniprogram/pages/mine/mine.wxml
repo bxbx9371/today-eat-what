@@ -1,0 +1,93 @@
+<!-- 我的 — 饮食生活空间 -->
+<view class="page {{pageReady ? 'page--in' : ''}}">
+
+  <!-- 顶部欢迎区 -->
+  <view class="header">
+    <view class="header-light"></view>
+    <text class="header-greeting">{{greeting}}</text>
+    <text class="header-quote">{{moodQuote}}</text>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-item">
+      <text class="stats-num">{{totalDecisions}}</text>
+      <text class="stats-label">次帮你决定</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-num">{{totalFavorites}}</text>
+      <text class="stats-label">道菜收藏</text>
+    </view>
+  </view>
+
+  <!-- 饮食偏好 -->
+  <view class="section" wx:if="{{preferences.length > 0}}">
+    <text class="section-label">饮食偏好</text>
+    <view class="pref-cloud">
+      <text class="pref-tag" wx:for="{{preferences}}" wx:key="name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 我的收藏 -->
+  <view class="section" wx:if="{{favorites.length > 0}}">
+    <view class="section-head">
+      <text class="section-label">我的收藏</text>
+      <text class="section-link" bindtap="onViewAllFavs">查看全部 →</text>
+    </view>
+    <view class="fav-grid">
+      <view class="fav-card" wx:for="{{favorites}}" wx:key="id" hover-class="card-press" bindtap="onTapFav" data-dish="{{item}}">
+        <text class="fav-emoji">{{item.emoji}}</text>
+        <text class="fav-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近吃过 -->
+  <view class="section" wx:if="{{recentList.length > 0}}">
+    <text class="section-label">最近吃过</text>
+    <view class="recent-list">
+      <view class="recent-item" wx:for="{{recentList}}" wx:key="timestamp" hover-class="card-press" bindtap="onTapRecent" data-dish="{{item}}">
+        <text class="recent-emoji">{{item.emoji}}</text>
+        <view class="recent-info">
+          <text class="recent-name">{{item.name}}</text>
+          <text class="recent-meta">{{item.time}} · {{item.taste}}</text>
+        </view>
+        <text class="recent-date">{{item.dateLabel || item.date}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 轻量设置区 -->
+  <view class="section">
+    <text class="section-label">设置</text>
+    <view class="setting-list">
+      <view class="setting-item" hover-class="card-press" bindtap="onAbout">
+        <text class="setting-text">关于产品</text>
+        <text class="setting-arrow">→</text>
+      </view>
+      <view class="setting-item" hover-class="card-press" bindtap="onShowClear">
+        <text class="setting-text setting-text--danger">清空记录</text>
+        <text class="setting-arrow setting-arrow--danger">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 清空确认弹窗 -->
+  <view class="overlay" wx:if="{{showClearConfirm}}" bindtap="onCancelClear">
+    <view class="dialog" catchtap="">
+      <text class="dialog-title">清空所有记录？</text>
+      <text class="dialog-sub">收藏和就餐记录都会被清除，无法恢复。</text>
+      <view class="dialog-actions">
+        <view class="dialog-btn dialog-btn--cancel" hover-class="btn--press" bindtap="onCancelClear">
+          <text class="dialog-btn-text--cancel">再想想</text>
+        </view>
+        <view class="dialog-btn dialog-btn--danger" hover-class="btn--press" bindtap="onConfirmClear">
+          <text class="dialog-btn-text--danger">确认清空</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot"></view>
+</view>

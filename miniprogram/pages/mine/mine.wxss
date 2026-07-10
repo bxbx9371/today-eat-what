@@ -1,0 +1,307 @@
+/* ============================================
+   我的 — 饮食生活空间
+   调性: 温暖克制、留白、像翻自己的日记
+   ============================================ */
+
+.page {
+  --cream: #FAF7F2; --paper: #FFFCF7;
+  --ink: #2C2416; --stone: #A09888; --dust: #C4BCB4;
+  --apricot: #EAD5BA; --apricot-d: #D9BC9A; --line: #F0EDE7;
+  --r-xl: 32rpx; --r-lg: 24rpx; --r-md: 20rpx;
+  background-color: var(--cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  opacity: 0;
+  transform: translateY(12rpx);
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+  padding-bottom: 140rpx;
+}
+.page--in { opacity: 1; transform: translateY(0); }
+
+/* ---- 顶部欢迎区 ---- */
+.header {
+  position: relative;
+  padding: 80rpx 48rpx 36rpx;
+  overflow: hidden;
+}
+.header-light {
+  position: absolute;
+  top: -120rpx; left: -60rpx; right: -60rpx; height: 380rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 38%, rgba(235,210,180,0.22) 0%, rgba(242,225,200,0.08) 42%, rgba(250,247,242,0) 70%);
+  pointer-events: none;
+}
+.header-greeting {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 2rpx;
+  margin-bottom: 14rpx;
+  position: relative;
+  z-index: 1;
+}
+.header-quote {
+  display: block;
+  font-size: 26rpx;
+  color: var(--stone);
+  letter-spacing: 1rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- 统计卡片 ---- */
+.stats-card {
+  display: flex;
+  align-items: center;
+  margin: 0 36rpx 28rpx;
+  padding: 32rpx 0;
+  background: var(--paper);
+  border-radius: var(--r-xl);
+  box-shadow: 0 1rpx 3rpx rgba(0,0,0,0.018), 0 4rpx 14rpx rgba(0,0,0,0.024);
+}
+.stats-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stats-num {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: var(--apricot-d);
+  margin-bottom: 4rpx;
+  letter-spacing: 2rpx;
+}
+.stats-label {
+  font-size: 24rpx;
+  color: var(--stone);
+  letter-spacing: 2rpx;
+}
+.stats-divider {
+  width: 2rpx;
+  height: 44rpx;
+  background: var(--line);
+  border-radius: 1rpx;
+}
+
+/* ---- 分区 ---- */
+.section {
+  padding: 16rpx 0 8rpx;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 48rpx;
+}
+.section-label {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--stone);
+  letter-spacing: 6rpx;
+  padding: 24rpx 48rpx 18rpx;
+}
+.section-link {
+  font-size: 24rpx;
+  color: var(--apricot-d);
+  letter-spacing: 1rpx;
+}
+
+/* ---- 饮食偏好标签云 ---- */
+.pref-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 36rpx;
+  gap: 14rpx;
+}
+.pref-tag {
+  font-size: 24rpx;
+  color: var(--stone);
+  padding: 12rpx 24rpx;
+  background: var(--paper);
+  border-radius: 28rpx;
+  letter-spacing: 1rpx;
+  box-shadow: 0 1rpx 2rpx rgba(0,0,0,0.014);
+}
+
+/* ---- 收藏网格 ---- */
+.fav-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 36rpx;
+  gap: 14rpx;
+}
+.fav-card {
+  width: calc(33.33% - 10rpx);
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  padding: 24rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 1rpx 2rpx rgba(0,0,0,0.016), 0 3rpx 10rpx rgba(0,0,0,0.018);
+  transition: transform 0.18s ease-out;
+}
+.fav-emoji {
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+}
+.fav-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+  text-align: center;
+}
+
+/* ---- 最近吃过 ---- */
+.recent-list {
+  padding: 0 36rpx;
+}
+.recent-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 24rpx;
+  margin-bottom: 8rpx;
+  background: var(--paper);
+  border-radius: var(--r-md);
+  box-shadow: 0 1rpx 2rpx rgba(0,0,0,0.012), 0 2rpx 8rpx rgba(0,0,0,0.016);
+  transition: transform 0.18s ease-out;
+}
+.recent-emoji {
+  font-size: 44rpx;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+.recent-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.recent-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4rpx;
+  letter-spacing: 1rpx;
+}
+.recent-meta {
+  font-size: 22rpx;
+  color: var(--stone);
+}
+.recent-date {
+  font-size: 22rpx;
+  color: var(--dust);
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+/* ---- 设置区 ---- */
+.setting-list {
+  padding: 0 36rpx;
+}
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 24rpx;
+  margin-bottom: 8rpx;
+  background: var(--paper);
+  border-radius: var(--r-md);
+  box-shadow: 0 1rpx 2rpx rgba(0,0,0,0.012), 0 2rpx 8rpx rgba(0,0,0,0.016);
+  transition: transform 0.18s ease-out;
+}
+.setting-text {
+  font-size: 28rpx;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+}
+.setting-text--danger {
+  color: #C88;
+}
+.setting-arrow {
+  font-size: 28rpx;
+  color: var(--dust);
+}
+.setting-arrow--danger {
+  color: #D99;
+}
+
+/* ---- 确认弹窗 ---- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.20);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dialog {
+  width: 580rpx;
+  background: var(--paper);
+  border-radius: var(--r-xl);
+  padding: 44rpx 36rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8rpx 36rpx rgba(0,0,0,0.12);
+}
+.dialog-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12rpx;
+  letter-spacing: 1rpx;
+}
+.dialog-sub {
+  font-size: 26rpx;
+  color: var(--stone);
+  margin-bottom: 32rpx;
+  text-align: center;
+  line-height: 1.6;
+}
+.dialog-actions {
+  display: flex;
+  width: 100%;
+  gap: 20rpx;
+}
+.dialog-btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+}
+.dialog-btn--cancel {
+  background: transparent;
+  border: 2rpx solid var(--line);
+}
+.dialog-btn-text--cancel {
+  font-size: 28rpx;
+  color: var(--stone);
+  font-weight: 500;
+}
+.dialog-btn--danger {
+  background: #D4887A;
+}
+.dialog-btn-text--danger {
+  font-size: 28rpx;
+  color: #FFF;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+/* ---- 页尾 ---- */
+.foot { height: 60rpx; }
+
+/* ---- 按压 ---- */
+.card-press {
+  transform: scale(0.97) !important;
+  transition: transform 0.15s ease-out !important;
+}
+.btn--press {
+  transform: scale(0.95);
+}

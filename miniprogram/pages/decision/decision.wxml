@@ -1,0 +1,196 @@
+<!--
+  决策页 — 选择场景 / 心情 / 时间
+  气质: 像填一张温柔的问卷，不是设置过滤器
+-->
+<view class="page {{pageReady ? 'page--in' : ''}}">
+
+  <!-- ===== 顶部标题 ===== -->
+  <view class="header">
+    <text class="header-greeting">{{greetingText}}</text>
+    <text class="header-sub">告诉我你的状态，我帮你挑</text>
+  </view>
+
+  <!-- ===== 1. 用餐场景 ===== -->
+  <view class="block">
+    <view class="block-head">
+      <text class="block-head-num">01</text>
+      <text class="block-head-title">用餐场景</text>
+    </view>
+    <view class="scene-row">
+      <view
+        class="scene-chip {{selectedScene === 'solo' ? 'scene-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onSceneTap"
+        data-scene="solo"
+      >
+        <text class="scene-chip-emoji">🧑</text>
+        <text class="scene-chip-label">一人食</text>
+      </view>
+      <view
+        class="scene-chip {{selectedScene === 'couple' ? 'scene-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onSceneTap"
+        data-scene="couple"
+      >
+        <text class="scene-chip-emoji">👫</text>
+        <text class="scene-chip-label">情侣</text>
+      </view>
+      <view
+        class="scene-chip {{selectedScene === 'family' ? 'scene-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onSceneTap"
+        data-scene="family"
+      >
+        <text class="scene-chip-emoji">🏠</text>
+        <text class="scene-chip-label">家庭</text>
+      </view>
+      <view
+        class="scene-chip {{selectedScene === 'wellness' ? 'scene-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onSceneTap"
+        data-scene="wellness"
+      >
+        <text class="scene-chip-emoji">🌿</text>
+        <text class="scene-chip-label">养生</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 2. 今天的心情 ===== -->
+  <view class="block">
+    <view class="block-head">
+      <text class="block-head-num">02</text>
+      <text class="block-head-title">今天的心情</text>
+    </view>
+    <view class="mood-row">
+      <view
+        class="mood-chip {{selectedMood === 'tired' ? 'mood-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onMoodTap"
+        data-mood="tired"
+      >
+        <text class="mood-chip-emoji">😮‍💨</text>
+        <text class="mood-chip-label">今天累了</text>
+        <text class="mood-chip-desc">做点简单的</text>
+      </view>
+      <view
+        class="mood-chip {{selectedMood === 'reward' ? 'mood-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onMoodTap"
+        data-mood="reward"
+      >
+        <text class="mood-chip-emoji">🎁</text>
+        <text class="mood-chip-label">犒劳自己</text>
+        <text class="mood-chip-desc">想吃点好的</text>
+      </view>
+      <view
+        class="mood-chip {{selectedMood === 'casual' ? 'mood-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onMoodTap"
+        data-mood="casual"
+      >
+        <text class="mood-chip-emoji">🤷</text>
+        <text class="mood-chip-label">随便吃吃</text>
+        <text class="mood-chip-desc">不挑，都行</text>
+      </view>
+      <view
+        class="mood-chip {{selectedMood === 'warm' ? 'mood-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onMoodTap"
+        data-mood="warm"
+      >
+        <text class="mood-chip-emoji">🍜</text>
+        <text class="mood-chip-label">暖暖的</text>
+        <text class="mood-chip-desc">汤汤水水</text>
+      </view>
+      <view
+        class="mood-chip {{selectedMood === 'light' ? 'mood-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onMoodTap"
+        data-mood="light"
+      >
+        <text class="mood-chip-emoji">🥬</text>
+        <text class="mood-chip-label">清爽一点</text>
+        <text class="mood-chip-desc">身体轻盈</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 3. 时间预算 ===== -->
+  <view class="block">
+    <view class="block-head">
+      <text class="block-head-num">03</text>
+      <text class="block-head-title">时间预算</text>
+    </view>
+    <view class="time-row">
+      <view
+        class="time-chip {{selectedTime === 15 ? 'time-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onTimeTap"
+        data-time="15"
+      >
+        <text class="time-chip-num">15</text>
+        <text class="time-chip-unit">分钟</text>
+        <text class="time-chip-desc">快速解决</text>
+      </view>
+      <view
+        class="time-chip {{selectedTime === 30 ? 'time-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onTimeTap"
+        data-time="30"
+      >
+        <text class="time-chip-num">30</text>
+        <text class="time-chip-unit">分钟</text>
+        <text class="time-chip-desc">刚好够用</text>
+      </view>
+      <view
+        class="time-chip {{selectedTime === 60 ? 'time-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onTimeTap"
+        data-time="60"
+      >
+        <text class="time-chip-num">60</text>
+        <text class="time-chip-unit">分钟</text>
+        <text class="time-chip-desc">慢慢来</text>
+      </view>
+      <view
+        class="time-chip {{selectedTime === 999 ? 'time-chip--on' : ''}}"
+        hover-class="chip-press"
+        bindtap="onTimeTap"
+        data-time="999"
+      >
+        <text class="time-chip-num">∞</text>
+        <text class="time-chip-unit">不赶</text>
+        <text class="time-chip-desc">享受厨房</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 4. 决策按钮区 ===== -->
+  <view class="action-zone">
+    <!-- 正在决策动画层 -->
+    <view class="action-thinking {{isThinking ? 'action-thinking--show' : ''}}">
+      <text class="action-thinking-text">{{thinkingText}}</text>
+      <view class="action-thinking-dots">
+        <view class="action-thinking-dot"></view>
+        <view class="action-thinking-dot"></view>
+        <view class="action-thinking-dot"></view>
+      </view>
+    </view>
+
+    <!-- 决策按钮 -->
+    <view class="action-btn {{isThinking ? 'action-btn--hidden' : ''}}"
+      hover-class="action-btn--press"
+      bindtap="onDecide"
+    >
+      <view class="action-btn-shine"></view>
+      <text class="action-btn-emoji">🥢</text>
+      <text class="action-btn-label">帮我决定</text>
+    </view>
+
+    <!-- 跳过按钮 -->
+    <text class="action-skip {{isThinking ? 'action-skip--hidden' : ''}}"
+      bindtap="onSkip">直接帮我选，不看条件</text>
+  </view>
+
+</view>

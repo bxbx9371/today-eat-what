@@ -1,0 +1,52 @@
+/* ============================================
+   家庭营养套餐
+   ============================================ */
+page {
+  --cream: #FAF7F2; --paper: #FFFCF7;
+  --ink: #2C2416; --stone: #A09888; --dust: #C4BCB4;
+  --apricot: #EAD5BA; --apricot-d: #D9BC9A; --line: #F0EDE7;
+  --r-xl: 32rpx; --r-lg: 24rpx; --r-md: 20rpx;
+  background-color: var(--cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+}
+.page { opacity: 0; transform: translateY(12rpx); transition: opacity 0.5s ease-out, transform 0.5s ease-out; padding-bottom: 80rpx; }
+.page--in { opacity: 1; transform: translateY(0); }
+
+.header { padding: 48rpx 48rpx 28rpx; }
+.header-title { display: block; font-size: 44rpx; font-weight: 600; color: var(--ink); letter-spacing: 2rpx; margin-bottom: 10rpx; }
+.header-sub { display: block; font-size: 26rpx; color: var(--stone); letter-spacing: 1rpx; }
+
+.section-label { font-size: 24rpx; font-weight: 500; color: var(--stone); letter-spacing: 6rpx; padding: 0 48rpx; margin-bottom: 20rpx; }
+
+/* 主菜卡片 */
+.dish-card { margin: 0 36rpx 24rpx; background: var(--paper); border-radius: var(--r-xl); box-shadow: 0 1rpx 3rpx rgba(0,0,0,0.020), 0 4rpx 14rpx rgba(0,0,0,0.026), 0 12rpx 36rpx rgba(0,0,0,0.016); overflow: hidden; transition: transform 0.18s ease-out; }
+.dish-visual { position: relative; height: 280rpx; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.dish-visual-bg { position: absolute; inset: 0; }
+.dish-orb--a { position: absolute; width: 180rpx; height: 180rpx; top: -30rpx; right: -20rpx; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0) 66%); pointer-events: none; }
+.dish-emoji { position: relative; z-index: 2; font-size: 120rpx; filter: drop-shadow(0 8rpx 20rpx rgba(0,0,0,0.06)); }
+.dish-visual-fade { position: absolute; bottom: 0; left: 0; right: 0; height: 50rpx; background: linear-gradient(to bottom, transparent, var(--paper)); pointer-events: none; }
+.dish-body { padding: 24rpx 36rpx 28rpx; }
+.dish-name { display: block; font-size: 38rpx; font-weight: 700; color: var(--ink); margin-bottom: 6rpx; letter-spacing: 2rpx; }
+.dish-quote { display: block; font-size: 25rpx; color: var(--stone); line-height: 1.7; margin-bottom: 12rpx; }
+.dish-meta { font-size: 23rpx; color: var(--stone); }
+
+/* 搭配区 */
+.pair-row { display: flex; align-items: center; justify-content: center; margin: 0 36rpx 32rpx; gap: 16rpx; }
+.pair-card { flex: 1; background: var(--paper); border-radius: var(--r-lg); padding: 24rpx; display: flex; flex-direction: column; align-items: center; box-shadow: 0 1rpx 3rpx rgba(0,0,0,0.018), 0 3rpx 10rpx rgba(0,0,0,0.020); transition: transform 0.18s ease-out; }
+.pair-emoji { font-size: 52rpx; margin-bottom: 8rpx; }
+.pair-name { font-size: 26rpx; font-weight: 600; color: var(--ink); margin-bottom: 4rpx; }
+.pair-tag { font-size: 22rpx; color: var(--stone); }
+.pair-meta { font-size: 20rpx; color: var(--dust); margin-top: 6rpx; }
+.pair-plus { font-size: 32rpx; color: var(--dust); font-weight: 300; flex-shrink: 0; }
+
+/* 按钮 */
+.actions { display: flex; margin: 0 36rpx 36rpx; gap: 20rpx; }
+.btn { flex: 1; height: 110rpx; border-radius: var(--r-lg); display: flex; align-items: center; justify-content: center; font-size: 28rpx; font-weight: 600; transition: transform 0.18s ease-out; }
+.btn--ghost { background: transparent; border: 2rpx solid var(--apricot); color: var(--apricot-d); }
+.btn--solid { position: relative; background: linear-gradient(172deg, #F0DEC8, #EAD5BA, #E0C8A6, #D9BC9A); color: #FFF; overflow: hidden; box-shadow: 0 2rpx 6rpx rgba(180,150,120,0.12), 0 6rpx 18rpx rgba(180,150,120,0.10); }
+.btn-shine { position: absolute; top: 8rpx; left: 16rpx; right: 16rpx; height: 36rpx; border-radius: 28rpx; background: linear-gradient(180deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.05) 55%, transparent 100%); pointer-events: none; }
+.btn-solid-text { position: relative; z-index: 1; letter-spacing: 2rpx; }
+.btn--press { transform: scale(0.95); }
+
+.card-press { transform: scale(0.97) !important; transition: transform 0.15s ease-out !important; }
+.foot { height: 60rpx; }

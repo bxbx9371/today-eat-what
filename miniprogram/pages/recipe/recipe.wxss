@@ -1,0 +1,319 @@
+/* ============================================
+   做法详情页 — 食谱日记的一页
+   气质: 翻开亚麻封面的手写食谱
+   温暖 / 克制 / 像坐在厨房岛台边翻一本食谱
+   ============================================ */
+
+page {
+  --cream:     #FAF7F2;
+  --paper:     #FFFCF7;
+  --ink:       #2C2416;
+  --ink-soft:  #5C5240;
+  --stone:     #A09888;
+  --dust:      #C4BCB4;
+  --apricot:   #EAD5BA;
+  --apricot-d: #D9BC9A;
+  --line:      #F0EDE7;
+  --r-xl:      32rpx;
+  --r-lg:      24rpx;
+
+  background-color: var(--cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  color: var(--ink);
+}
+
+/* ============================================
+   页面淡入
+   ============================================ */
+.page {
+  opacity: 0;
+  transform: translateY(20rpx);
+  transition: opacity 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  padding-bottom: 100rpx;
+}
+.page--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   菜品视觉区
+   ============================================ */
+.visual {
+  position: relative;
+  width: 100%;
+  height: 480rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.visual-bg {
+  position: absolute;
+  inset: 0;
+}
+
+/* 柔光球 */
+.visual-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.visual-orb--a {
+  width: 300rpx; height: 300rpx;
+  top: -80rpx; right: -60rpx;
+  background: radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 66%);
+}
+.visual-orb--b {
+  width: 160rpx; height: 160rpx;
+  bottom: 50rpx; left: 30rpx;
+  background: radial-gradient(circle, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 66%);
+}
+
+/* emoji 主视觉 */
+.visual-emoji {
+  position: relative;
+  z-index: 2;
+  font-size: 200rpx;
+  filter: drop-shadow(0 16rpx 34rpx rgba(0,0,0,0.05));
+}
+
+/* 底部渐变 — 融合到页面底色 */
+.visual-fade {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 64rpx;
+  background: linear-gradient(to bottom, transparent 0%, rgba(250,247,242,0.6) 45%, var(--cream) 100%);
+  pointer-events: none;
+}
+
+/* ---- 收藏浮动按钮 ---- */
+.fav-float {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  z-index: 10;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+  transition: transform 0.16s ease-out;
+}
+.fav-float-icon {
+  font-size: 36rpx;
+  line-height: 1;
+}
+.fav-float--press {
+  transform: scale(0.88);
+}
+
+/* ---- 呼吸动画 ---- */
+.visual--breathe {
+  animation: visual-breathe 5.8s ease-in-out infinite;
+}
+@keyframes visual-breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.005); }
+}
+
+/* ============================================
+   信息区
+   ============================================ */
+.body {
+  padding: 20rpx 44rpx 0;
+}
+
+/* ---- 菜名 + 文案 ---- */
+.hd {
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+.hd-name {
+  display: block;
+  font-size: 50rpx;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2rpx;
+  margin-bottom: 12rpx;
+  line-height: 1.2;
+}
+.hd-quote {
+  display: block;
+  font-size: 26rpx;
+  color: var(--stone);
+  line-height: 1.7;
+  letter-spacing: 1rpx;
+}
+
+/* ---- 场景文案 ---- */
+.scene-line {
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+.scene-text {
+  font-size: 24rpx;
+  color: var(--apricot-d);
+  letter-spacing: 2rpx;
+}
+
+/* ---- 元信息三列 ---- */
+.meta-row {
+  display: flex;
+  margin-bottom: 24rpx;
+}
+.meta-col {
+  flex: 1;
+  text-align: center;
+}
+.meta-label {
+  display: block;
+  font-size: 22rpx;
+  color: var(--dust);
+  letter-spacing: 2rpx;
+  margin-bottom: 6rpx;
+}
+.meta-value {
+  display: block;
+  font-size: 27rpx;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---- 标签 chips ---- */
+.tag-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-bottom: 36rpx;
+}
+.tag {
+  padding: 10rpx 24rpx;
+  font-size: 22rpx;
+  color: var(--stone);
+  background: var(--paper);
+  border: 1rpx solid var(--line);
+  border-radius: 40rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ============================================
+   分区
+   ============================================ */
+.section {
+  margin-bottom: 36rpx;
+}
+.section-title {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 3rpx;
+  margin-bottom: 18rpx;
+}
+
+/* ---- 卡片 ---- */
+.card {
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  padding: 24rpx 30rpx;
+  box-shadow:
+    0 1rpx 3rpx rgba(0,0,0,0.014),
+    0 4rpx 14rpx rgba(0,0,0,0.018);
+}
+
+/* ============================================
+   食材列表
+   ============================================ */
+.ingredient-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+.ingredient-row:not(:last-child) {
+  border-bottom: 1rpx solid var(--line);
+}
+.ingredient-dot {
+  width: 10rpx; height: 10rpx;
+  border-radius: 50%;
+  background: var(--apricot-d);
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+.ingredient-text {
+  font-size: 27rpx;
+  color: var(--ink-soft);
+}
+
+/* ============================================
+   步骤列表
+   ============================================ */
+.steps {
+  /* 左侧连接线效果通过 step-num 实现 */
+}
+.step {
+  display: flex;
+  margin-bottom: 22rpx;
+}
+.step:last-child {
+  margin-bottom: 0;
+}
+.step-num {
+  width: 48rpx; height: 48rpx;
+  border-radius: 50%;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--apricot-d);
+  margin-right: 18rpx;
+  flex-shrink: 0;
+  box-shadow:
+    0 1rpx 2rpx rgba(0,0,0,0.03),
+    0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.step-text {
+  font-size: 27rpx;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  flex: 1;
+  padding-top: 8rpx;
+}
+
+/* ============================================
+   小贴士
+   ============================================ */
+.tip {
+  display: flex;
+  align-items: flex-start;
+  background: #FEFAF5;
+  border-radius: var(--r-lg);
+  padding: 26rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+.tip-icon {
+  font-size: 30rpx;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+  margin-top: 2rpx;
+}
+.tip-text {
+  font-size: 25rpx;
+  color: var(--stone);
+  line-height: 1.75;
+}
+
+/* ============================================
+   底部
+   ============================================ */
+.foot {
+  height: 80rpx;
+}

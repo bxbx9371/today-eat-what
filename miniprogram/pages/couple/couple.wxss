@@ -1,0 +1,60 @@
+/* ============================================
+   情侣双人餐
+   ============================================ */
+page {
+  --cream: #FAF7F2; --paper: #FFFCF7;
+  --ink: #2C2416; --stone: #A09888; --dust: #C4BCB4;
+  --apricot: #EAD5BA; --apricot-d: #D9BC9A; --line: #F0EDE7;
+  --r-xl: 32rpx; --r-lg: 24rpx; --r-md: 20rpx;
+  background-color: var(--cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+}
+.page { opacity: 0; transform: translateY(12rpx); transition: opacity 0.5s ease-out, transform 0.5s ease-out; padding-bottom: 80rpx; }
+.page--in { opacity: 1; transform: translateY(0); }
+
+/* 顶部 */
+.header { padding: 48rpx 48rpx 28rpx; }
+.header-title { display: block; font-size: 44rpx; font-weight: 600; color: var(--ink); letter-spacing: 2rpx; margin-bottom: 10rpx; }
+.header-sub { display: block; font-size: 26rpx; color: var(--stone); letter-spacing: 1rpx; }
+
+/* 模块标题 */
+.section-label { font-size: 24rpx; font-weight: 500; color: var(--stone); letter-spacing: 6rpx; padding: 0 48rpx; margin-bottom: 20rpx; }
+
+/* 菜品卡片 */
+.dish-card { margin: 0 36rpx 24rpx; background: var(--paper); border-radius: var(--r-xl); box-shadow: 0 1rpx 3rpx rgba(0,0,0,0.020), 0 4rpx 14rpx rgba(0,0,0,0.026), 0 12rpx 36rpx rgba(0,0,0,0.016); overflow: hidden; transition: transform 0.18s ease-out; }
+.dish-visual { position: relative; height: 300rpx; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.dish-visual-bg { position: absolute; inset: 0; }
+.dish-orb--a { position: absolute; width: 200rpx; height: 200rpx; top: -40rpx; right: -30rpx; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 66%); pointer-events: none; }
+.dish-emoji { position: relative; z-index: 2; font-size: 130rpx; filter: drop-shadow(0 8rpx 20rpx rgba(0,0,0,0.06)); }
+.dish-visual-fade { position: absolute; bottom: 0; left: 0; right: 0; height: 50rpx; background: linear-gradient(to bottom, transparent, var(--paper)); pointer-events: none; }
+.dish-body { padding: 24rpx 36rpx 32rpx; }
+.dish-name { display: block; font-size: 38rpx; font-weight: 700; color: var(--ink); margin-bottom: 6rpx; letter-spacing: 2rpx; }
+.dish-quote { display: block; font-size: 25rpx; color: var(--stone); line-height: 1.7; margin-bottom: 14rpx; }
+.dish-meta { font-size: 23rpx; color: var(--stone); }
+
+/* 口味匹配 */
+.match-badge { text-align: center; padding: 8rpx 0 28rpx; }
+.match-text { font-size: 24rpx; color: #8DA88A; letter-spacing: 1rpx; }
+
+/* 按钮 */
+.actions { display: flex; margin: 0 36rpx 36rpx; gap: 20rpx; }
+.btn { flex: 1; height: 110rpx; border-radius: var(--r-lg); display: flex; align-items: center; justify-content: center; font-size: 28rpx; font-weight: 600; transition: transform 0.18s ease-out; }
+.btn--ghost { background: transparent; border: 2rpx solid var(--apricot); color: var(--apricot-d); }
+.btn--solid { position: relative; background: linear-gradient(172deg, #F0DEC8, #EAD5BA, #E0C8A6, #D9BC9A); color: #FFF; overflow: hidden; box-shadow: 0 2rpx 6rpx rgba(180,150,120,0.12), 0 6rpx 18rpx rgba(180,150,120,0.10); }
+.btn-shine { position: absolute; top: 8rpx; left: 16rpx; right: 16rpx; height: 36rpx; border-radius: 28rpx; background: linear-gradient(180deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.05) 55%, transparent 100%); pointer-events: none; }
+.btn-solid-text { position: relative; z-index: 1; letter-spacing: 2rpx; }
+.btn--press { transform: scale(0.95); }
+
+/* 横滑卡片 */
+.inspo-scroll { display: flex; white-space: nowrap; padding-left: 36rpx; margin-bottom: 40rpx; }
+.inspo-card { display: inline-flex; flex-direction: column; width: 240rpx; margin-right: 18rpx; background: var(--paper); border-radius: var(--r-lg); box-shadow: 0 1rpx 2rpx rgba(0,0,0,0.018), 0 3rpx 10rpx rgba(0,0,0,0.022); overflow: hidden; flex-shrink: 0; transition: transform 0.18s ease-out; }
+.inspo-visual { height: 180rpx; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.inspo-visual::after { content: ''; position: absolute; top: -20rpx; right: -20rpx; width: 90rpx; height: 90rpx; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.40) 0%, rgba(255,255,255,0) 66%); }
+.inspo-emoji { position: relative; z-index: 1; font-size: 74rpx; }
+.inspo-body { padding: 14rpx 20rpx 20rpx; }
+.inspo-name { display: block; font-size: 26rpx; font-weight: 600; color: var(--ink); margin-bottom: 2rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inspo-tag { font-size: 22rpx; color: var(--stone); }
+.inspo-spacer { display: inline-block; width: 36rpx; flex-shrink: 0; }
+
+.card-press { transform: scale(0.97) !important; transition: transform 0.15s ease-out !important; }
+.foot { height: 60rpx; }

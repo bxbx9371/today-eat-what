@@ -1,0 +1,125 @@
+/* ========================================
+   全局样式 — "今天吃什么" 微信小程序
+   设计语言: Apple + MUJI + 小红书高级美食风
+   配色: 奶白底 + 木色点缀 + 墨绿色克制使用
+   ======================================== */
+
+/* 设计令牌 (Design Tokens) — 所有页面继承 */
+page {
+  --cream:       #FAF7F2;
+  --paper:       #FFFCF7;
+  --ink:         #2C2416;
+  --ink-soft:    #5C5240;
+  --ink-mid:     #5C5246;
+  --stone:       #A09888;
+  --dust:        #C4BCB4;
+  --apricot:     #EAD5BA;
+  --apricot-d:   #D9BC9A;
+  --apricot-l:   #EDD7BE;
+  --green:       #B8C5B2;
+  --line:        #F0EDE7;
+  --shadow:      rgba(0, 0, 0, 0.04);
+  --r-xl:        32rpx;
+  --r-lg:        24rpx;
+  --r-md:        20rpx;
+  --r-sm:        16rpx;
+
+  background-color: var(--cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 全局重置 */
+view, text, image, scroll-view, swiper, swiper-item {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 安全区域适配 */
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ========================================
+   共享关键帧动画
+   ======================================== */
+
+/* 卡片淡入 */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 按钮呼吸 */
+@keyframes btn-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 2rpx 6rpx rgba(180, 150, 120, 0.12),
+      0 8rpx 22rpx rgba(180, 150, 120, 0.10),
+      0 18rpx 44rpx rgba(180, 150, 120, 0.06);
+  }
+  50% {
+    transform: scale(1.012);
+    box-shadow:
+      0 3rpx 8rpx rgba(180, 150, 120, 0.15),
+      0 10rpx 26rpx rgba(180, 150, 120, 0.12),
+      0 22rpx 52rpx rgba(180, 150, 120, 0.08);
+  }
+}
+
+/* 环境光呼吸 */
+@keyframes ambient-soft {
+  0%, 100% { opacity: 1; transform: translateX(-50%) scaleX(1); }
+  50%      { opacity: 0.6; transform: translateX(-50%) scaleX(1.08); }
+}
+
+/* 思考点点跳动 */
+@keyframes dot-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%           { transform: translateY(-16rpx); opacity: 1; }
+}
+
+/* 心形弹跳 */
+@keyframes heart-pop {
+  0%   { opacity: 0; transform: scale(0.3); }
+  30%  { opacity: 1; transform: scale(1.2); }
+  60%  { transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.4) translateY(-40rpx); }
+}
+
+/* ========================================
+   共享工具类
+   ======================================== */
+
+/* 通用卡片按压 */
+.card-press {
+  transform: scale(0.97) !important;
+  box-shadow:
+    0 1rpx 2rpx rgba(0, 0, 0, 0.022),
+    0 2rpx 8rpx rgba(0, 0, 0, 0.03) !important;
+  transition: transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1),
+              box-shadow 0.15s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+}
+
+/* Chip 按压 */
+.chip-press {
+  transform: scale(0.96);
+  transition: transform 0.12s ease-out;
+}
+
+/* 页面淡入基类 */
+.page-fade {
+  opacity: 0;
+  transform: translateY(12rpx);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.page-fade--in {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,89 @@
+<!--
+  做法详情页 — 食谱日记的一页
+  气质: 翻开亚麻封面的手写食谱
+  安静 / 温暖 / 不急着教你怎么做，只是陪你做
+-->
+<view class="page {{pageReady ? 'page--in' : ''}}">
+
+  <!-- ===== 菜品视觉区 ===== -->
+  <view class="visual {{breathe ? 'visual--breathe' : ''}}">
+    <view class="visual-bg" style="background: {{dish.illustrationBg}};"></view>
+    <view class="visual-orb visual-orb--a"></view>
+    <view class="visual-orb visual-orb--b"></view>
+    <text class="visual-emoji">{{dish.emoji}}</text>
+    <view class="visual-fade"></view>
+    <!-- 收藏按钮 -->
+    <view class="fav-float" hover-class="fav-float--press" bindtap="onToggleFav">
+      <text class="fav-float-icon">{{isFavorited ? '❤️' : '♡'}}</text>
+    </view>
+  </view>
+
+  <!-- ===== 信息区 ===== -->
+  <view class="body">
+
+    <!-- 菜名 + 文案 -->
+    <view class="hd">
+      <text class="hd-name">{{dish.name}}</text>
+      <text class="hd-quote">{{dish.quote}}</text>
+    </view>
+
+    <!-- 场景文案 -->
+    <view class="scene-line" wx:if="{{sceneText}}">
+      <text class="scene-text">{{sceneText}}</text>
+    </view>
+
+    <!-- 元信息三列 -->
+    <view class="meta-row">
+      <view class="meta-col">
+        <text class="meta-label">烹饪时间</text>
+        <text class="meta-value">{{dish.time}}</text>
+      </view>
+      <view class="meta-col">
+        <text class="meta-label">口味</text>
+        <text class="meta-value">{{dish.taste}}</text>
+      </view>
+      <view class="meta-col">
+        <text class="meta-label">份量</text>
+        <text class="meta-value">{{dish.serving}}</text>
+      </view>
+    </view>
+
+    <!-- 标签 chips -->
+    <view class="tag-row" wx:if="{{tags.length}}">
+      <view class="tag" wx:for="{{tags}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- 食材 -->
+    <view class="section">
+      <text class="section-title">所需食材</text>
+      <view class="card">
+        <view class="ingredient-row" wx:for="{{dish.ingredients}}" wx:key="*this">
+          <view class="ingredient-dot"></view>
+          <text class="ingredient-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 步骤 -->
+    <view class="section">
+      <text class="section-title">做法步骤</text>
+      <view class="steps">
+        <view class="step" wx:for="{{steps}}" wx:key="index">
+          <view class="step-num">{{index + 1}}</view>
+          <text class="step-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 小贴士 -->
+    <view class="tip" wx:if="{{tip}}">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">{{tip}}</text>
+    </view>
+
+  </view>
+
+  <!-- ===== 底部 ===== -->
+  <view class="foot"></view>
+
+</view>

@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/decision/decision",
+    "pages/result/result",
+    "pages/couple/couple",
+    "pages/family/family",
+    "pages/health/health",
+    "pages/recipe/recipe",
+    "pages/table/table",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "navigationBarTitleText": "今天吃什么",
+    "navigationBarBackgroundColor": "#FAF8F5",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF8F5",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#A09888",
+    "selectedColor": "#D4A574",
+    "backgroundColor": "#FAF8F5",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/table/table",
+        "text": "餐桌"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

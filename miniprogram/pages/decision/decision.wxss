@@ -1,0 +1,330 @@
+/* ============================================
+   决策页 — "今天想怎么吃"
+   气质: 温柔的问卷，不紧迫
+   ============================================ */
+
+/* ---- 淡入 ---- */
+.page {
+  opacity: 0;
+  transform: translateY(12rpx);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  padding-bottom: 60rpx;
+}
+.page--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   顶部
+   ============================================ */
+.header {
+  padding: 48rpx 52rpx 32rpx;
+}
+
+.header-greeting {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 2rpx;
+  margin-bottom: 10rpx;
+}
+
+.header-sub {
+  display: block;
+  font-size: 26rpx;
+  color: var(--stone);
+  letter-spacing: 1rpx;
+}
+
+/* ============================================
+   模块通用
+   ============================================ */
+.block {
+  padding: 0 40rpx;
+  margin-bottom: 36rpx;
+}
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+}
+
+.block-head-num {
+  font-size: 22rpx;
+  color: var(--apricot-d);
+  font-weight: 600;
+  margin-right: 12rpx;
+  letter-spacing: 1rpx;
+}
+
+.block-head-title {
+  font-size: 26rpx;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+/* ============================================
+   场景选择 — 大卡片网格
+   ============================================ */
+.scene-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.scene-chip {
+  width: calc(50% - 8rpx);
+  height: 140rpx;
+  background: var(--paper);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1rpx 3rpx rgba(0,0,0,0.018), 0 3rpx 10rpx rgba(0,0,0,0.020);
+  transition: all 0.18s ease-out;
+  border: 2rpx solid transparent;
+}
+
+.scene-chip--on {
+  border-color: var(--apricot);
+  background: #FEFAF5;
+  box-shadow: 0 1rpx 3rpx rgba(200,160,120,0.06), 0 4rpx 16rpx rgba(200,160,120,0.08);
+}
+
+.scene-chip-emoji {
+  font-size: 44rpx;
+  margin-bottom: 6rpx;
+}
+
+.scene-chip-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+}
+
+/* ============================================
+   心情选择 — 横排 chips
+   ============================================ */
+.mood-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.mood-chip {
+  width: calc(33.33% - 10rpx);
+  height: 130rpx;
+  background: var(--paper);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1rpx 3rpx rgba(0,0,0,0.018), 0 3rpx 10rpx rgba(0,0,0,0.020);
+  border: 2rpx solid transparent;
+  transition: all 0.18s ease-out;
+}
+
+.mood-chip--on {
+  border-color: var(--apricot);
+  background: #FEFAF5;
+  box-shadow: 0 1rpx 3rpx rgba(200,160,120,0.06), 0 4rpx 16rpx rgba(200,160,120,0.08);
+}
+
+.mood-chip-emoji {
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.mood-chip-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mood-chip-desc {
+  font-size: 20rpx;
+  color: var(--stone);
+  margin-top: 2rpx;
+}
+
+/* ============================================
+   时间选择
+   ============================================ */
+.time-row {
+  display: flex;
+  gap: 14rpx;
+}
+
+.time-chip {
+  flex: 1;
+  height: 130rpx;
+  background: var(--paper);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1rpx 3rpx rgba(0,0,0,0.018), 0 3rpx 10rpx rgba(0,0,0,0.020);
+  border: 2rpx solid transparent;
+  transition: all 0.18s ease-out;
+}
+
+.time-chip--on {
+  border-color: var(--apricot);
+  background: #FEFAF5;
+  box-shadow: 0 1rpx 3rpx rgba(200,160,120,0.06), 0 4rpx 16rpx rgba(200,160,120,0.08);
+}
+
+.time-chip-num {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+}
+
+.time-chip-unit {
+  font-size: 22rpx;
+  color: var(--stone);
+  margin-bottom: 4rpx;
+}
+
+.time-chip-desc {
+  font-size: 20rpx;
+  color: var(--dust);
+}
+
+/* ============================================
+   决策按钮区
+   ============================================ */
+.action-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx 0 60rpx;
+  position: relative;
+}
+
+/* 决策按钮 */
+.action-btn {
+  position: relative;
+  width: 420rpx;
+  height: 180rpx;
+  background: linear-gradient(172deg, #F0DEC8 0%, #EAD5BA 20%, #E0C8A6 55%, #D9BC9A 100%);
+  border-radius: var(--r-xl);
+  box-shadow:
+    0 2rpx 6rpx rgba(180,150,120,0.12),
+    0 8rpx 22rpx rgba(180,150,120,0.10),
+    0 18rpx 44rpx rgba(180,150,120,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: btn-breathe 5.5s ease-in-out infinite;
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, opacity 0.3s ease-out;
+}
+
+.action-btn-shine {
+  position: absolute;
+  top: 10rpx;
+  left: 18rpx;
+  right: 18rpx;
+  height: 50rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.28) 0%,
+    rgba(255,255,255,0.06) 55%,
+    transparent 100%);
+  pointer-events: none;
+}
+
+.action-btn-emoji {
+  font-size: 40rpx;
+  margin-bottom: 4rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.action-btn-label {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 3rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.action-btn--press {
+  transform: scale(0.945) !important;
+  animation: none !important;
+}
+
+.action-btn--hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+/* 正在决策 */
+.action-thinking {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+
+.action-thinking--show {
+  opacity: 1;
+}
+
+.action-thinking-text {
+  font-size: 28rpx;
+  color: var(--stone);
+  letter-spacing: 2rpx;
+  margin-bottom: 16rpx;
+}
+
+.action-thinking-dots {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-thinking-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: var(--apricot);
+  animation: dot-bounce 0.9s ease-in-out infinite;
+}
+
+.action-thinking-dot:nth-child(1) { animation-delay: 0s; }
+.action-thinking-dot:nth-child(2) { animation-delay: 0.15s; }
+.action-thinking-dot:nth-child(3) { animation-delay: 0.30s; }
+
+
+/* 跳过 */
+.action-skip {
+  font-size: 24rpx;
+  color: var(--dust);
+  letter-spacing: 1rpx;
+  margin-top: 28rpx;
+  transition: opacity 0.3s;
+}
+
+.action-skip--hidden {
+  opacity: 0;
+}
+

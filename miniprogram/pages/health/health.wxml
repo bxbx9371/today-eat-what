@@ -1,0 +1,65 @@
+<!-- 今日养生推荐 — 对自己最好的照顾 -->
+<view class="page {{pageReady ? 'page--in' : ''}}">
+
+  <view class="header">
+    <text class="header-title">今天的照顾</text>
+    <text class="header-sub">这一碗，是对自己最好的温柔</text>
+  </view>
+
+  <!-- 主推荐 -->
+  <view class="section-label">今日养生主菜</view>
+  <view class="dish-card" hover-class="card-press" bindtap="onTapDish">
+    <view class="dish-visual">
+      <view class="dish-visual-bg" style="background: {{dish.illustrationBg}};"></view>
+      <view class="dish-orb dish-orb--a"></view>
+      <text class="dish-emoji">{{dish.emoji}}</text>
+      <view class="dish-visual-fade"></view>
+    </view>
+    <view class="dish-body">
+      <text class="dish-name">{{dish.name}}</text>
+      <text class="dish-quote">{{dish.quote}}</text>
+      <view class="dish-meta">
+        <text>{{dish.time}} · {{dish.taste}} · {{dish.serving}}</text>
+      </view>
+      <!-- 健康标签 -->
+      <view class="health-tags">
+        <text class="health-tag" wx:for="{{dish.healthTags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 养生小语 -->
+  <view class="wellness-note">
+    <text class="wellness-note-icon">🌿</text>
+    <text class="wellness-note-text">{{wellnessTip}}</text>
+  </view>
+
+  <!-- 操作 -->
+  <view class="actions">
+    <view class="btn btn--ghost" hover-class="btn--press" bindtap="onSwap">
+      <text>♻️ 换一道</text>
+    </view>
+    <view class="btn btn--solid" hover-class="btn--press" bindtap="onConfirm">
+      <view class="btn-shine"></view>
+      <text class="btn-solid-text">🍽 就吃这个</text>
+    </view>
+  </view>
+
+  <!-- 更多养生灵感 -->
+  <view class="section-label">更多养生灵感</view>
+  <scroll-view class="inspo-scroll" scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
+    <view class="inspo-card" wx:for="{{suggestions}}" wx:key="id"
+      hover-class="card-press" bindtap="onTapSuggestion" data-id="{{item.id}}">
+      <view class="inspo-visual" style="background: {{item.illustrationBg}};">
+        <text class="inspo-emoji">{{item.emoji}}</text>
+      </view>
+      <view class="inspo-body">
+        <text class="inspo-name">{{item.name}}</text>
+        <text class="inspo-tag">{{item.tag}}</text>
+      </view>
+    </view>
+    <view class="inspo-spacer"></view>
+  </scroll-view>
+
+  <view class="foot"></view>
+</view>

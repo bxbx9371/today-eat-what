@@ -1,0 +1,177 @@
+<!--
+  首页 — "今天吃什么"
+  气质: 翻开一本奶油色亚麻封面的食谱日记
+  情绪: 被轻轻接住，不用纠结
+-->
+<view class="page page-{{timePeriod}} {{pageReady ? 'page--in' : ''}}">
+
+  <!-- ==========================================
+     1. 顶部情绪区
+     柔光 + 时间感知文案 + 极简装饰
+     ========================================== -->
+  <view class="atmo">
+    <!-- 主柔光 -->
+    <view class="atmo-light atmo-light--a"></view>
+    <view class="atmo-light atmo-light--b"></view>
+
+    <!-- 微小时间标记 -->
+    <view class="atmo-mark">
+      <view class="atmo-mark-dot"></view>
+      <text class="atmo-mark-label">{{timeLabel}}</text>
+    </view>
+
+    <!-- 欢迎语 -->
+    <view class="greet">
+      <text class="greet-main">{{greeting.main}}</text>
+      <text class="greet-sub">{{greeting.sub}}</text>
+    </view>
+  </view>
+
+  <!-- ==========================================
+     2. 核心决策按钮
+     奶油杏色，像一块温润的羊脂玉
+     ========================================== -->
+  <view class="d-btn-wrap">
+    <view class="d-btn"
+      hover-class="d-btn--press"
+      hover-start-time="20"
+      hover-stay-time="100"
+      bindtap="onMainDecision"
+    >
+      <view class="d-btn-shine"></view>
+      <view class="d-btn-inner">
+        <text class="d-btn-emoji">🥢</text>
+        <text class="d-btn-label">帮我决定吃什么</text>
+        <text class="d-btn-note">不必纠结，让食物来找你</text>
+      </view>
+    </view>
+    <!-- 桌面反光 -->
+    <view class="d-btn-ambient"></view>
+  </view>
+
+  <!-- ==========================================
+     3. 今日推荐卡片
+     像翻开的食谱书页，菜色氛围独一无二
+     ========================================== -->
+  <view class="sec-head">
+    <text class="sec-head-text">今 日 推 荐</text>
+  </view>
+
+  <view class="hero-card"
+    hover-class="card-press"
+    bindtap="onTapRecommend"
+  >
+    <!-- 菜品视觉区 — 每道菜独有氛围 -->
+    <view class="hero-visual">
+      <view class="hero-visual-bg" style="background: {{todayDish.illustrationBg}};"></view>
+      <!-- 柔光球 -->
+      <view class="hero-orb hero-orb--1"></view>
+      <view class="hero-orb hero-orb--2"></view>
+      <!-- 主视觉 -->
+      <view class="hero-emoji-wrap">
+        <text class="hero-emoji">{{todayDish.emoji}}</text>
+      </view>
+      <!-- 底部渐变过渡 -->
+      <view class="hero-visual-fade"></view>
+    </view>
+
+    <!-- 信息区 -->
+    <view class="hero-body">
+      <text class="hero-name">{{todayDish.name}}</text>
+      <text class="hero-quote">{{todayDish.quote}}</text>
+
+      <view class="hero-meta">
+        <text class="hero-meta-item">{{todayDish.time}}</text>
+        <text class="hero-meta-sep">·</text>
+        <text class="hero-meta-item">{{todayDish.taste}}</text>
+        <text class="hero-meta-sep">·</text>
+        <text class="hero-meta-item">{{todayDish.serving}}</text>
+      </view>
+
+      <view class="hero-ingredients">
+        <text class="hero-ingredient" wx:for="{{todayDish.ingredients}}" wx:key="*this">{{item}}</text>
+      </view>
+
+      <view class="hero-action">
+        <text class="hero-action-text">查看做法</text>
+        <text class="hero-action-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==========================================
+     4 / 5 / 6. 场景入口 — 轻量卡片组
+     ========================================== -->
+  <view class="entry-group">
+
+    <view class="entry" hover-class="card-press" bindtap="onTapCouple">
+      <view class="entry-icon entry-icon--couple">
+        <text class="entry-icon-char">👫</text>
+      </view>
+      <view class="entry-text">
+        <text class="entry-title">情侣双人餐</text>
+        <text class="entry-sub">和 TA 一起，决定今晚的浪漫</text>
+      </view>
+      <text class="entry-arrow">›</text>
+    </view>
+
+    <view class="entry" hover-class="card-press" bindtap="onTapFamily">
+      <view class="entry-icon entry-icon--family">
+        <text class="entry-icon-char">🏠</text>
+      </view>
+      <view class="entry-text">
+        <text class="entry-title">家庭营养套餐</text>
+        <text class="entry-sub">一张桌子，几双筷子，就是家的样子</text>
+      </view>
+      <text class="entry-arrow">›</text>
+    </view>
+
+    <view class="entry" hover-class="card-press" bindtap="onTapWellness">
+      <view class="entry-icon entry-icon--wellness">
+        <text class="entry-icon-char">🌿</text>
+      </view>
+      <view class="entry-text">
+        <text class="entry-title">今日养生推荐</text>
+        <text class="entry-sub">这一碗，是对自己最好的照顾</text>
+      </view>
+      <text class="entry-arrow">›</text>
+    </view>
+
+  </view>
+
+  <!-- ==========================================
+     7. 今日灵感 — 横滑卡片列
+     ========================================== -->
+  <view class="sec-head">
+    <text class="sec-head-text">今 日 灵 感</text>
+  </view>
+
+  <scroll-view class="inspo-track"
+    scroll-x enhanced show-scrollbar="{{false}}" enable-flex>
+    <view class="inspo-card"
+      wx:for="{{inspirations}}" wx:key="id"
+      hover-class="card-press"
+      bindtap="onTapInspiration"
+      data-id="{{item.id}}"
+      data-name="{{item.name}}"
+    >
+      <view class="inspo-visual" style="background: {{item.illustrationBg}};">
+        <text class="inspo-emoji">{{item.emoji}}</text>
+      </view>
+      <view class="inspo-body">
+        <text class="inspo-name">{{item.name}}</text>
+        <text class="inspo-tag">{{item.tag}}</text>
+      </view>
+    </view>
+    <view class="inspo-tail"></view>
+  </scroll-view>
+
+  <!-- ==========================================
+     8. 页尾
+     ========================================== -->
+  <view class="page-foot">
+    <view class="page-foot-line"></view>
+    <text class="page-foot-text">好好吃饭，好好生活</text>
+  </view>
+
+</view>

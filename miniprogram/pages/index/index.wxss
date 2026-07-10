@@ -1,0 +1,618 @@
+/* ============================================
+   首页 — "今天吃什么"
+   调性: 奶油色亚麻 / 羊脂玉温润 / 晨雾柔光
+   原则: 每一样东西都在轻轻说"没关系，慢慢来"
+   ============================================ */
+
+/* ---- 页面淡入动画 ---- */
+.page {
+  opacity: 0;
+  transform: translateY(12rpx);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  padding-bottom: 140rpx;
+}
+
+.page--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   1. 顶部情绪区
+   ============================================ */
+.atmo {
+  position: relative;
+  padding: 104rpx 52rpx 20rpx;
+  overflow: hidden;
+}
+
+/* 大面积柔光 */
+.atmo-light {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.atmo-light--a {
+  top: -180rpx;
+  left: -100rpx;
+  right: -100rpx;
+  height: 560rpx;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    rgba(235, 210, 180, 0.28) 0%,
+    rgba(242, 225, 200, 0.14) 42%,
+    rgba(250, 247, 242, 0) 70%
+  );
+}
+
+.atmo-light--b {
+  top: -40rpx;
+  right: -120rpx;
+  width: 380rpx;
+  height: 300rpx;
+  background: radial-gradient(
+    ellipse at 55% 40%,
+    rgba(245, 232, 215, 0.22) 0%,
+    rgba(250, 247, 242, 0) 62%
+  );
+}
+
+/* ---- 时段色温 ---- */
+.page-morning .atmo-light--a {
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    rgba(242, 215, 170, 0.30) 0%,
+    rgba(248, 232, 205, 0.15) 42%,
+    rgba(250, 247, 242, 0) 70%
+  );
+}
+
+.page-evening .atmo-light--a {
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    rgba(225, 185, 145, 0.32) 0%,
+    rgba(240, 210, 175, 0.16) 42%,
+    rgba(250, 247, 242, 0) 70%
+  );
+}
+
+.page-night .atmo-light--a {
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    rgba(200, 165, 135, 0.20) 0%,
+    rgba(230, 205, 180, 0.10) 42%,
+    rgba(248, 244, 238, 0) 70%
+  );
+}
+
+/* ---- 时间标记 ---- */
+.atmo-mark {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.atmo-mark-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--apricot);
+  margin-right: 12rpx;
+}
+
+.atmo-mark-label {
+  font-size: 22rpx;
+  color: var(--stone);
+  letter-spacing: 3rpx;
+}
+
+/* ---- 欢迎语 ---- */
+.greet {
+  position: relative;
+  z-index: 1;
+}
+
+.greet-main {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 2rpx;
+  line-height: 1.3;
+  margin-bottom: 16rpx;
+}
+
+.greet-sub {
+  display: block;
+  font-size: 28rpx;
+  color: var(--stone);
+  letter-spacing: 1rpx;
+  line-height: 1.75;
+}
+
+/* ============================================
+   2. 决策按钮 — 奶油杏色，羊脂玉质感
+   ============================================ */
+.d-btn-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36rpx 0 52rpx;
+  position: relative;
+}
+
+.d-btn {
+  position: relative;
+  z-index: 2;
+  width: 440rpx;
+  height: 200rpx;
+  /* 奶油杏渐变: 像拿铁的奶泡色 */
+  background: linear-gradient(
+    172deg,
+    #F0DEC8 0%,
+    #EAD5BA 20%,
+    #E0C8A6 55%,
+    #D9BC9A 100%
+  );
+  border-radius: var(--r-xl);
+  /* 极柔阴影 */
+  box-shadow:
+    0 2rpx 6rpx rgba(180, 150, 120, 0.12),
+    0 8rpx 22rpx rgba(180, 150, 120, 0.10),
+    0 18rpx 44rpx rgba(180, 150, 120, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: btn-breathe 5.5s ease-in-out infinite;
+  transition: transform 0.18s cubic-bezier(0.25, 0.1, 0.25, 1),
+              box-shadow 0.18s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* 顶面柔光 — 釉面反光 */
+.d-btn-shine {
+  position: absolute;
+  top: 10rpx;
+  left: 18rpx;
+  right: 18rpx;
+  height: 56rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.07) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* 按钮内容 */
+.d-btn-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.d-btn-emoji {
+  font-size: 42rpx;
+  margin-bottom: 6rpx;
+  filter: drop-shadow(0 2rpx 3rpx rgba(0,0,0,0.06));
+}
+
+.d-btn-label {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 3rpx;
+  text-shadow: 0 1rpx 2rpx rgba(0,0,0,0.06);
+}
+
+.d-btn-note {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.70);
+  letter-spacing: 1rpx;
+  margin-top: 4rpx;
+}
+
+/* 桌面环境光 — 按钮下方 */
+.d-btn-ambient {
+  position: absolute;
+  bottom: 14rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320rpx;
+  height: 44rpx;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(235, 210, 180, 0.25) 0%,
+    rgba(250, 247, 242, 0) 68%
+  );
+  pointer-events: none;
+  animation: ambient-soft 5.5s ease-in-out infinite;
+}
+
+/* ---- 按压 ---- */
+.d-btn--press {
+  transform: scale(0.945) !important;
+  box-shadow:
+    0 1rpx 3rpx rgba(180, 150, 120, 0.18),
+    0 4rpx 10rpx rgba(180, 150, 120, 0.12) !important;
+  animation: none !important;
+  transition: transform 0.12s cubic-bezier(0.25, 0.1, 0.25, 1),
+              box-shadow 0.12s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+}
+
+/* ============================================
+   3. 模块标题
+   ============================================ */
+.sec-head {
+  padding: 0 52rpx;
+  margin-bottom: 24rpx;
+}
+
+.sec-head-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--stone);
+  letter-spacing: 6rpx;
+}
+
+/* ============================================
+   4. 今日推荐大卡片
+   ============================================ */
+.hero-card {
+  margin: 0 36rpx 44rpx;
+  background: var(--paper);
+  border-radius: var(--r-xl);
+  /* 极轻的纸片阴影 */
+  box-shadow:
+    0 1rpx 3rpx rgba(0, 0, 0, 0.020),
+    0 4rpx 14rpx rgba(0, 0, 0, 0.026),
+    0 12rpx 36rpx rgba(0, 0, 0, 0.016);
+  overflow: hidden;
+  transition: transform 0.18s cubic-bezier(0.25, 0.1, 0.25, 1),
+              box-shadow 0.18s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ---- 菜品视觉区 ---- */
+.hero-visual {
+  position: relative;
+  width: 100%;
+  height: 360rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-visual-bg {
+  position: absolute;
+  inset: 0;
+}
+
+/* 柔光球 */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-orb--1 {
+  width: 220rpx;
+  height: 220rpx;
+  top: -50rpx;
+  right: -30rpx;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.50) 0%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
+.hero-orb--2 {
+  width: 130rpx;
+  height: 130rpx;
+  bottom: 24rpx;
+  left: 24rpx;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
+/* 底部过渡渐变 — 让 emoji 和下方文字自然融合 */
+.hero-visual-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60rpx;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 252, 247, 0.6) 50%,
+    var(--paper) 100%
+  );
+  pointer-events: none;
+}
+
+/* emoji */
+.hero-emoji-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-emoji {
+  font-size: 148rpx;
+  filter: drop-shadow(0 10rpx 24rpx rgba(0, 0, 0, 0.07));
+}
+
+/* ---- 信息区 ---- */
+.hero-body {
+  padding: 32rpx 40rpx 36rpx;
+}
+
+.hero-name {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2rpx;
+  margin-bottom: 8rpx;
+}
+
+.hero-quote {
+  display: block;
+  font-size: 26rpx;
+  color: var(--stone);
+  line-height: 1.8;
+  margin-bottom: 22rpx;
+}
+
+/* 元信息行 */
+.hero-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22rpx;
+}
+
+.hero-meta-item {
+  font-size: 23rpx;
+  color: var(--stone);
+  letter-spacing: 1rpx;
+}
+
+.hero-meta-sep {
+  font-size: 23rpx;
+  color: var(--dust);
+  margin: 0 16rpx;
+}
+
+/* 食材 */
+.hero-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 22rpx 0;
+  border-top: 1rpx solid var(--line);
+  border-bottom: 1rpx solid var(--line);
+  margin-bottom: 20rpx;
+}
+
+.hero-ingredient {
+  font-size: 24rpx;
+  color: var(--stone);
+  margin-right: 26rpx;
+  margin-bottom: 6rpx;
+  letter-spacing: 1rpx;
+}
+
+/* 操作提示 */
+.hero-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hero-action-text {
+  font-size: 24rpx;
+  color: var(--apricot);
+  letter-spacing: 1rpx;
+}
+
+.hero-action-arrow {
+  font-size: 26rpx;
+  color: var(--apricot);
+  margin-left: 6rpx;
+}
+
+/* ============================================
+   5. 场景入口卡片
+   ============================================ */
+.entry-group {
+  margin-bottom: 20rpx;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  margin: 0 36rpx 14rpx;
+  padding: 24rpx 30rpx;
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  box-shadow:
+    0 1rpx 2rpx rgba(0, 0, 0, 0.018),
+    0 3rpx 10rpx rgba(0, 0, 0, 0.022);
+  transition: transform 0.18s cubic-bezier(0.25, 0.1, 0.25, 1),
+              box-shadow 0.18s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.entry-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.entry-icon--couple {
+  background: linear-gradient(145deg, #FEF5EC, #FCEBD8);
+}
+
+.entry-icon--family {
+  background: linear-gradient(145deg, #F4F1EA, #EDE7D8);
+}
+
+.entry-icon--wellness {
+  background: linear-gradient(145deg, #F0F4ED, #E2EBDE);
+}
+
+.entry-icon-char {
+  font-size: 32rpx;
+}
+
+.entry-text {
+  flex: 1;
+}
+
+.entry-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2rpx;
+  letter-spacing: 1rpx;
+}
+
+.entry-sub {
+  display: block;
+  font-size: 23rpx;
+  color: var(--stone);
+  line-height: 1.5;
+}
+
+.entry-arrow {
+  font-size: 32rpx;
+  color: var(--dust);
+  font-weight: 300;
+  margin-left: 10rpx;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   6. 横向滑动灵感卡片
+   ============================================ */
+.inspo-track {
+  display: flex;
+  flex-direction: row;
+  white-space: nowrap;
+  padding-left: 36rpx;
+  margin-bottom: 8rpx;
+}
+
+.inspo-card {
+  display: inline-flex;
+  flex-direction: column;
+  width: 252rpx;
+  margin-right: 18rpx;
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  box-shadow:
+    0 1rpx 2rpx rgba(0, 0, 0, 0.018),
+    0 3rpx 10rpx rgba(0, 0, 0, 0.022);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.18s cubic-bezier(0.25, 0.1, 0.25, 1),
+              box-shadow 0.18s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.inspo-visual {
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.inspo-visual::after {
+  content: '';
+  position: absolute;
+  top: -28rpx;
+  right: -28rpx;
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
+.inspo-emoji {
+  position: relative;
+  z-index: 1;
+  font-size: 86rpx;
+  filter: drop-shadow(0 5rpx 12rpx rgba(0, 0, 0, 0.05));
+}
+
+.inspo-body {
+  padding: 18rpx 22rpx 24rpx;
+}
+
+.inspo-name {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4rpx;
+  letter-spacing: 1rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inspo-tag {
+  display: block;
+  font-size: 22rpx;
+  color: var(--stone);
+}
+
+.inspo-tail {
+  display: inline-block;
+  width: 36rpx;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   7. 页尾
+   ============================================ */
+.page-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 0 80rpx;
+}
+
+.page-foot-line {
+  width: 64rpx;
+  height: 2rpx;
+  background: var(--line);
+  border-radius: 2rpx;
+  margin-bottom: 20rpx;
+}
+
+.page-foot-text {
+  font-size: 22rpx;
+  color: var(--dust);
+  letter-spacing: 4rpx;
+}
