@@ -25,19 +25,7 @@
 该二维码有效期较短（通常随版本更新失效），若无法扫描请联系开发者获取最新码。
 
 首次进入可能需要授权登录以获取个性化推荐。
-## 本地开发指南 (For Developers)
 
-如果你想参与贡献或在本地运行该项目，请参考以下步骤：
-
-### 环境要求
-- 微信开发者工具 (最新版)
-- Node.js (v14+)
-
-### 启动步骤
-1. **克隆项目**
-   ```bash
-   git clone https://github.com/bxbx9371/today-eat-what.git
-   cd food-encounter/miniprogram
 ## 目录
 
 ```
