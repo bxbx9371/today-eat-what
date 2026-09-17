@@ -110,14 +110,20 @@ Page({
     }
 
     const seenIds = snapshots.map(s => s.dish.id)
-    const filters = { ...this.data.filters, excludeIds: seenIds }
+    const { timePeriod } = getTimePeriod()
+    const filters = {
+      ...this.data.filters,
+      excludeIds: seenIds,
+      timePeriod,
+      useAI: true
+    }
     let newDish = recommend(filters)
 
     if (!newDish || seenIds.includes(newDish.id)) {
-      newDish = recommend({ excludeIds: [] })
+      newDish = recommend({ excludeIds: [], timePeriod, useAI: true })
     }
 
-    const dish = formatForUI(newDish || recommend({ excludeIds: [] }))
+    const dish = formatForUI(newDish || recommend({ excludeIds: [], useAI: false }))
     const snapshot = this.makeSnapshot(dish, this.data.filters)
 
     setTimeout(() => {

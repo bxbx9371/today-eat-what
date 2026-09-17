@@ -99,7 +99,12 @@ Page({
     }
 
     // 推荐
-    let dish = recommend(filters)
+    const { timePeriod } = getTimePeriod()
+    let dish = recommend({
+      ...filters,
+      timePeriod,
+      useAI: true
+    })
     if (!dish) return
     dish = formatForUI(dish)
 
@@ -122,7 +127,8 @@ Page({
    */
   onSkip() {
     wx.vibrateShort({ type: 'light' })
-    let dish = recommend({})
+    const { timePeriod } = getTimePeriod()
+    let dish = recommend({ timePeriod, useAI: true })
     if (!dish) return
     dish = formatForUI(dish)
 

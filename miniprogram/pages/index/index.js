@@ -62,6 +62,20 @@ Page({
     toDecision()
   },
 
+  // 长按快速决策 - 直接跳转到结果页
+  onQuickDecision() {
+    wx.vibrateShort({ type: 'heavy' })
+    const dish = pickAny()
+    if (!dish) {
+      wx.showToast({ title: '暂无菜品', icon: 'none' })
+      return
+    }
+    // 直接跳转到结果页，跳过决策流程
+    wx.navigateTo({
+      url: `/pages/result/result?dishId=${dish.id}&quickMode=1`
+    })
+  },
+
   onTapRecommend() {
     wx.vibrateShort({ type: 'light' })
     const food = this.data.todayDish

@@ -37,12 +37,13 @@
       hover-start-time="20"
       hover-stay-time="100"
       bindtap="onMainDecision"
+      bindlongpress="onQuickDecision"
     >
       <view class="d-btn-shine"></view>
       <view class="d-btn-inner">
         <text class="d-btn-emoji">🥢</text>
         <text class="d-btn-label">帮我决定吃什么</text>
-        <text class="d-btn-note">不必纠结，让食物来找你</text>
+        <text class="d-btn-note">不必纠结，让食物来找你 · 长按快速决策</text>
       </view>
     </view>
     <!-- 桌面反光 -->

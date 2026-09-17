@@ -4,13 +4,15 @@
 
 const home   = require('./foods-home')
 const couple = require('./foods-couple')
+const { smartRecommend: aiRecommend } = require('../recommendEngine')
 
-let _health = []; let _hotpot = []; let _night = []
+let _health = []; let _hotpot = []; let _night = []; let _quick = []
 try { _health = require('./foods-health') } catch (_) {}
 try { _hotpot = require('./foods-hotpot') } catch (_) {}
 try { _night  = require('./foods-night')  } catch (_) {}
+try { _quick  = require('./foods-quick')  } catch (_) {}
 
-const pools = { home, couple, health: _health, hotpot: _hotpot, night: _night }
+const pools = { home, couple, health: _health, hotpot: _hotpot, night: _night, quick: _quick }
 
 /* ==========================================
    映射表: 决策页 English → 数据 Chinese
@@ -42,17 +44,20 @@ const MODULE_FALLBACK = 'home'
 
 /**
  * 根据场景 + 心情 + 时间推荐菜品
+ * 现已升级为智能推荐，支持用户偏好学习
  *
  * @param {Object} filters
  *   scene:      'solo' | 'couple' | 'family' | 'wellness' | ''
  *   mood:       'tired' | 'reward' | 'casual' | 'warm' | 'light' | ''
  *   timeMax:    number (分钟上限) | 0
  *   excludeIds: number[]
+ *   timePeriod: string (时间段: 'morning' | 'noon' | 'afternoon' | 'evening' | 'night')
+ *   useAI:      boolean (是否使用智能推荐，默认true)
  *
  * @returns {Object} 菜品对象
  */
 function recommend(filters = {}) {
-  const { scene, mood, timeMax, excludeIds = [] } = filters
+  const { scene, mood, timeMax, excludeIds = [], timePeriod = 'noon', useAI = true } = filters
 
   // 1. 确定数据池
   const moduleName = SCENE_TO_MODULE[scene] || null
@@ -62,7 +67,21 @@ function recommend(filters = {}) {
 
   const targetMood = MOOD_MAP[mood] || null
 
-  // 2. 三轮筛选
+  // 2. 优先使用智能推荐
+  if (useAI) {
+    try {
+      const aiResult = aiRecommend(pool, timePeriod, {
+        mood: targetMood,
+        timeMax,
+        excludeIds
+      }, 1)
+      if (aiResult) return aiResult
+    } catch (e) {
+      console.warn('智能推荐失败，降级到基础推荐:', e)
+    }
+  }
+
+  // 3. 降级到基础推荐（原有逻辑）
   let candidates = filterPool(pool, targetMood, timeMax, excludeIds)
 
   // 放松 mood 约束
@@ -104,7 +123,7 @@ function filterPool(pool, targetMood, timeMax, excludeIds) {
    ========================================== */
 
 function all() {
-  return [].concat(home, couple, _health, _hotpot, _night)
+  return [].concat(home, couple, _health, _hotpot, _night, _quick)
 }
 
 function getPool(name) {
@@ -261,6 +280,7 @@ module.exports = {
   get health() { return _health },
   get hotpot() { return _hotpot },
   get night()  { return _night },
+  get quick()  { return _quick },
   recommend,
   all,
   getPool,
@@ -270,5 +290,7 @@ module.exports = {
   filterByScene,
   filterByMood,
   formatForUI,
-  shuffle
+  shuffle,
+  // 导出智能推荐引擎
+  smartRecommend: aiRecommend
 }
