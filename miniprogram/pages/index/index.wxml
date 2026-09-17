@@ -156,7 +156,7 @@
       data-name="{{item.name}}"
     >
       <view class="inspo-visual" style="background: {{item.illustrationBg}};">
-        <text class="inspo-emoji">{{item.emoji}}</text>
+        <text class="inspo-emoji" style="position: relative; left: -1rpx; top: -1rpx">{{item.emoji}}</text>
       </view>
       <view class="inspo-body">
         <text class="inspo-name">{{item.name}}</text>
